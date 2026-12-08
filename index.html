@@ -278,8 +278,9 @@
     </div>
   </section>
 
-  <!-- 跑馬燈 -->
-  <div class="marquee" aria-hidden="true">
+  <!-- 跑馬燈：white-space:nowrap 本來就不換行，data-no-nw 讓附錄一小程式不碰它
+       （實測：PAT 把「40週」包進 .nw span 後，週與年之間會多出一字寬間隙） -->
+  <div class="marquee" aria-hidden="true" data-no-nw>
     <div class="marquee-track">
       <span>「千里一線牽，幫助在耳邊。」</span><i>✦</i>
       <span>「珍愛生命，重視生命。」</span><i>✦</i>
