@@ -284,12 +284,12 @@
       <span>「千里一線牽，幫助在耳邊。」</span><i>✦</i>
       <span>「珍愛生命，重視生命。」</span><i>✦</i>
       <span>1995・24 小時全年無休</span><i>✦</i>
-      <span>40 週年陽光市集</span><i>✦</i>
+      <span>40週年陽光市集</span><i>✦</i>
       <span>熱血灌溉生命樹</span><i>✦</i>
       <span>「千里一線牽，幫助在耳邊。」</span><i>✦</i>
       <span>「珍愛生命，重視生命。」</span><i>✦</i>
       <span>1995・24 小時全年無休</span><i>✦</i>
-      <span>40 週年陽光市集</span><i>✦</i>
+      <span>40週年陽光市集</span><i>✦</i>
       <span>熱血灌溉生命樹</span><i>✦</i>
     </div>
   </div>
@@ -727,21 +727,6 @@
     var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
     lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
   });
-  if (window.Intl && Intl.Segmenter) {
-    var st = document.createElement('style'); st.textContent = '.kz{word-break:keep-all;overflow-wrap:anywhere}'; document.head.appendChild(st);
-    var sg = new Intl.Segmenter('zh-Hant', { granularity: 'word' }), CJK = /[\u4e00-\u9fff]/;
-    var tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L2 = [], q;
-    while ((q = tw2.nextNode())) if (CJK.test(q.nodeValue) && !q.parentElement.closest(SKIP + ',[aria-hidden="true"]')) L2.push(q);
-    L2.forEach(function (node) {
-      var f = document.createDocumentFragment(), prevWord = false, any = false;
-      for (var it of sg.segment(node.nodeValue)) {
-        var isW = it.isWordLike && CJK.test(it.segment);
-        if (isW && prevWord) { f.appendChild(document.createElement('wbr')); any = true; }
-        f.appendChild(document.createTextNode(it.segment)); prevWord = isW;
-      }
-      if (any) { var par = node.parentNode; par.replaceChild(f, node); par.classList.add('kz'); }
-    });
-  }
 })();
 </script>
 <script>
